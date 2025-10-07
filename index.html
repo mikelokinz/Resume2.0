@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Michael John Franklin | Frontend Developer Portfolio</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background: linear-gradient(135deg, #0f141e 0%, #12171f 100%);
+        color: #e0e6ff;
+        scroll-behavior: smooth;
+        position: relative;
+        overflow-x: hidden;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2ac0ff99;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      :root {
+        --accent-color: #2ac0ff;
+        --accent-glow: #2ac0ff99;
+        --card-bg: rgba(255 255 255 / 0.05);
+        --glass-bg: rgba(255 255 255 / 0.08);
+      }
+      nav {
+        position: fixed;
+        width: 100%;
+        background: #12171fcc;
+        backdrop-filter: saturate(180%) blur(8px);
+        display: flex;
+        justify-content: center;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--accent-glow);
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1.8rem;
+        padding: 0.8rem 1rem;
+      }
+      nav ul li {
+        cursor: pointer;
+      }
+      nav ul li a {
+        text-decoration: none;
+        color: #e0e6ff;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 0.2rem 0.3rem;
+        border-radius: 4px;
+        transition: 0.3s;
+      }
+      nav ul li a:hover,
+      nav ul li a.active {
+        color: var(--accent-color);
+        text-shadow: 0 0 6px var(--accent-color);
+      }
+      #home {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        text-align: center;
+        padding: 0 1rem;
+        overflow: hidden;
+      }
+      #home h1 {
+        font-size: 3.6rem;
+        color: var(--accent-color);
+        text-shadow: 0 0 8px var(--accent-color);
+        margin-bottom: 0.3rem;
+      }
+      #home .tagline {
+        font-size: 1.4rem;
+        color: #a1b6ffcc;
+        min-height: 1.6rem;
+        letter-spacing: 0.12em;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      @keyframes blink-caret {
+        0%,
+        100% {
+          border-color: transparent;
+        }
+        50% {
+          border-color: var(--accent-color);
+        }
+      }
+      .typing {
+        overflow: hidden;
+        border-right: 2px solid;
+        white-space: nowrap;
+        animation: typing 3.5s steps(35, end) forwards,
+          blink-caret 0.75s step-end infinite;
+        max-width: 22ch;
+        margin: 0 auto;
+      }
+      #particles {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: var(--accent-color);
+        opacity: 0.1;
+        animation: floatUp 8s linear infinite;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 0.4;
+        }
+        100% {
+          transform: translateY(-100vh) translateX(15px);
+          opacity: 0;
+        }
+      }
+      section {
+        padding: 5rem 1rem 3rem;
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+        scroll-margin-top: 70px;
+      }
+      section h2 {
+        text-align: center;
+        font-size: 2.2rem;
+        margin-bottom: 2rem;
+        color: var(--accent-color);
+        text-shadow: 0 0 8px var(--accent-color);
+      }
+      section p {
+        font-size: 1.1rem;
+        color: #ccd6ffcc;
+        max-width: 720px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+      }
+      #about p {
+        max-width: 720px;
+        margin-bottom: 2rem;
+        font-weight: 500;
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 2rem;
+        justify-items: center;
+      }
+      .skill-item {
+        background: var(--card-bg);
+        padding: 1rem;
+        border-radius: 10px;
+        box-shadow: 0 0 18px #0008 inset;
+        width: 130px;
+        text-align: center;
+        color: #e0e6ff;
+        position: relative;
+        overflow: visible;
+      }
+      .skill-icon {
+        font-size: 3rem;
+        margin-bottom: 0.8rem;
+        filter: drop-shadow(0 0 2px #0009);
+        transition: transform 0.3s ease, filter 0.3s ease;
+        cursor: pointer;
+      }
+      .skill-icon:hover {
+        transform: scale(1.2);
+        filter: drop-shadow(0 0 10px var(--accent-color));
+      }
+      .skill-name {
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+      .progress-bar-bg {
+        background: #0d1117;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 10px;
+        margin-top: 0.6rem;
+      }
+      .progress-bar-fill {
+        height: 10px;
+        background: var(--accent-color);
+        width: 0;
+        border-radius: 10px;
+        transition: width 2s ease;
+        box-shadow: 0 0 8px var(--accent-color);
+      }
+      .skill-circle {
+        position: relative;
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 10px;
+      }
+      svg circle {
+        fill: none;
+        stroke: var(--accent-color);
+        stroke-width: 8;
+        stroke-linecap: round;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        transition: stroke-dashoffset 1.5s ease;
+      }
+      .skill-percentage {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        top: 0;
+        left: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--accent-color);
+        text-shadow: 0 0 8px var(--accent-color);
+      }
+      .project-cards {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+      }
+      @media (min-width: 600px) {
+        .project-cards {
+          grid-template-columns: repeat(1, 90%);
+          margin: 0 auto;
+        }
+      }
+      .project-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 2rem;
+        color: #d0d8f8cc;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 0 12px var(--accent-glow);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        max-width: 600px;
+      }
+      .project-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 0 40px var(--accent-color);
+      }
+      .project-title {
+        font-weight: 700;
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+      }
+      .project-desc {
+        font-size: 1.1rem;
+        line-height: 1.5;
+      }
+      .cert-list {
+        max-width: 400px;
+        margin: 0 auto;
+        list-style: none;
+        color: #a8b9ffcc;
+      }
+      .cert-list li {
+        margin-bottom: 1.6rem;
+        font-weight: 600;
+        font-size: 1rem;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s ease forwards;
+      }
+      .cert-list li.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      #contact {
+        max-width: 500px;
+      }
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+      .contact-icon {
+        font-size: 2.6rem;
+        color: var(--accent-color);
+        cursor: pointer;
+        transition: color 0.3s ease, transform 0.2s ease;
+        text-decoration: none;
+      }
+      .contact-icon:hover {
+        color: #64d1ff;
+        transform: scale(1.2);
+        text-shadow: 0 0 12px #64d1ff;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+      }
+      input,
+      textarea {
+        background: #12171f;
+        border: 2px solid #2ac0ff44;
+        border-radius: 10px;
+        color: #e0e6ff;
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+        resize: vertical;
+        transition: border-color 0.3s ease;
+      }
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 8px var(--accent-color);
+      }
+      input.invalid,
+      textarea.invalid {
+        border-color: #ff4b4b;
+        box-shadow: 0 0 8px #ff4b4b;
+      }
+      button {
+        background: var(--accent-color);
+        border: none;
+        color: #000d18;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        font-size: 1.1rem;
+        padding: 0.75rem 0;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 0 20px var(--accent-color);
+        transition: background 0.3s ease;
+      }
+      button:hover {
+        background: #00d0ff;
+      }
+      #backToTop {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: var(--accent-color);
+        color: #0a111f;
+        font-size: 1.5rem;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        cursor: pointer;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 0 20px var(--accent-color);
+        z-index: 9999;
+        transition: background 0.3s ease;
+      }
+      #backToTop:hover {
+        background: #00e2ff;
+      }
+      #nightToggle {
+        position: fixed;
+        top: 12px;
+        right: 75px;
+        cursor: pointer;
+        color: var(--accent-color);
+        font-size: 1.6rem;
+        z-index: 1100;
+        user-select: none;
+        text-shadow: 0 0 8px var(--accent-color);
+      }
+      body.night {
+        background: linear-gradient(135deg, #090b10 0%, #0f1218 100%);
+        color: #a5baffcc;
+      }
+      body.night nav {
+        background: #090b10cc;
+      }
+      body.night nav ul li a:hover,
+      body.night nav ul li a.active {
+        color: #64d1ff;
+        text-shadow: 0 0 8px #64d1ff;
+      }
+      body.night .skill-item {
+        background: rgba(10 14 25 / 0.45);
+        box-shadow: 0 0 20px #0088cc88 inset;
+      }
+      body.night .project-card {
+        background: rgba(12 18 30 / 0.75);
+        box-shadow: 0 0 24px #008cd6cc;
+      }
+      body.night .contact-icon:hover {
+        color: #40aaff;
+        text-shadow: 0 0 20px #40aaff;
+      }
+      body.night #backToTop {
+        background: #64d1ff;
+        color: #09222d;
+      }
+      body.night #backToTop:hover {
+        background: #40aaff;
+      }
+      .fadeUp {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .fadeUp.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      /* Responsive Media Queries */
+
+      /* Large screens 1200px and above (default spacious layout) */
+      @media (min-width: 1200px) {
+        section {
+          padding: 6rem 3rem 4rem;
+        }
+        #home h1 {
+          font-size: clamp(3.6rem, 4vw, 5rem);
+        }
+        section h2 {
+          font-size: clamp(2.2rem, 2.5vw, 2.8rem);
+        }
+        section p {
+          font-size: clamp(1.1rem, 1.2vw, 1.3rem);
+        }
+      }
+
+      /* Tablets between 992px and 1199px */
+      @media (min-width: 992px) and (max-width: 1199px) {
+        section {
+          padding: 5rem 2rem 3rem;
+        }
+        .skills-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        #home h1 {
+          font-size: clamp(3rem, 3.5vw, 4rem);
+        }
+        section h2 {
+          font-size: clamp(2rem, 2vw, 2.4rem);
+        }
+        section p {
+          font-size: clamp(1rem, 1.1vw, 1.2rem);
+        }
+      }
+
+      /* Tablets between 768px and 991px */
+      @media (min-width: 768px) and (max-width: 991px) {
+        section {
+          padding: 4rem 1.5rem 3rem;
+        }
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        #home h1 {
+          font-size: clamp(2.6rem, 5vw, 3.5rem);
+        }
+        section h2 {
+          font-size: clamp(1.8rem, 3vw, 2rem);
+        }
+        section p {
+          font-size: clamp(0.95rem, 2vw, 1.1rem);
+          text-align: center;
+        }
+        .project-cards {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+
+      /* Mobile devices below 768px */
+      @media (max-width: 767px) {
+        /* Layout: single-column and centered text */
+        section {
+          padding: 3rem 1rem 2rem;
+        }
+        nav ul {
+          display: none; /* Hide nav links on mobile - will show hamburger */
+        }
+        nav {
+          justify-content: space-between;
+          padding: 0.8rem 1rem;
+        }
+        #home {
+          padding: 0 1rem;
+        }
+        #home h1 {
+          font-size: clamp(2rem, 8vw, 2.8rem);
+          text-align: center;
+        }
+        .tagline {
+          font-size: clamp(1rem, 5vw, 1.4rem);
+        }
+        section h2 {
+          font-size: clamp(1.5rem, 6vw, 1.8rem);
+          text-align: center;
+        }
+        section p {
+          font-size: clamp(0.9rem, 4vw, 1rem);
+          text-align: center;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        .project-cards {
+          flex-direction: column;
+          gap: 1.5rem;
+          max-width: 100%;
+        }
+        .project-card {
+          max-width: 100%;
+          padding: 1.5rem;
+        }
+        .cert-list {
+          max-width: 100%;
+          padding: 0 0.5rem;
+        }
+        .contact-links {
+          gap: 1.2rem;
+        }
+        .contact-icon {
+          font-size: 2.8rem;
+          padding: 10px;
+        }
+        button {
+          font-size: clamp(1rem, 4vw, 1.1rem);
+          padding: 1rem 0;
+          border-radius: 25px;
+        }
+        /* Responsive images */
+        img {
+          max-width: 100%;
+          height: auto;
+        }
+        /* Center skill items */
+        .skill-item {
+          width: 100%;
+          max-width: 280px;
+          margin: 0 auto;
+        }
+        /* Particle sizes */
+        .particle {
+          width: 2px !important;
+          height: 2px !important;
+        }
+      }
+
+      /* Small mobile devices 480px and below */
+      @media (max-width: 480px) {
+        nav {
+          padding: 0.5rem 0.8rem;
+        }
+        #home h1 {
+          font-size: clamp(1.6rem, 10vw, 2.2rem);
+        }
+        .tagline {
+          font-size: clamp(0.8rem, 6vw, 1.2rem);
+        }
+        section h2 {
+          font-size: clamp(1.3rem, 7vw, 1.6rem);
+        }
+        section p {
+          font-size: clamp(0.85rem, 5vw, 0.95rem);
+        }
+        button {
+          font-size: clamp(0.95rem, 5vw, 1rem);
+          padding: 0.9rem 0;
+        }
+        .contact-icon {
+          font-size: 2.4rem;
+          padding: 8px;
+        }
+      }
+
+      /* Hamburger menu for mobile */
+      nav {
+        position: fixed;
+        width: 100%;
+        background: #12171fcc;
+        backdrop-filter: saturate(180%) blur(8px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        top: 0;
+        left: 0;
+        z-index: 1100;
+        border-bottom: 1px solid var(--accent-glow);
+        padding: 0 1rem;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        padding: 0.5rem;
+        gap: 5px;
+        z-index: 1200;
+      }
+
+      .hamburger div {
+        width: 25px;
+        height: 3px;
+        background: var(--accent-color);
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      /* Show hamburger on mobile */
+      @media (max-width: 767px) {
+        .hamburger {
+          display: flex;
+        }
+        nav ul {
+          flex-direction: column;
+          background: #12171fdd;
+          backdrop-filter: saturate(180%) blur(8px);
+          position: fixed;
+          top: 56px;
+          right: -100%;
+          width: 200px;
+          height: calc(100vh - 56px);
+          padding-top: 2rem;
+          gap: 1.5rem;
+          transition: right 0.35s ease;
+          border-left: 1px solid var(--accent-glow);
+        }
+        nav ul.open {
+          right: 0;
+        }
+        nav ul li {
+          padding: 0.4rem 1.2rem;
+        }
+        nav ul li a {
+          font-size: 1.2rem;
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+      </ul>
+    </nav>
+
+    <div id="particles"></div>
+
+    <section id="home">
+      <h1>Michael John Franklin</h1>
+      <div class="tagline typing" aria-live="polite">Student</div>
+    </section>
+
+    <section id="about" class="fadeUp">
+      <h2>About Me</h2>
+      <p>
+        Passionate frontend developer with a strong foundation in web
+        technologies and a keen eye for design and user experience. A quick
+        learner and team player, currently pursuing B.E. in Computer Science and
+        Engineering (2024–2028), eager to contribute and grow in tech-driven
+        environments.
+      </p>
+    </section>
+
+    <section id="skills" class="fadeUp">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid"></div>
+    </section>
+
+    <section id="projects" class="fadeUp">
+      <h2>Projects</h2>
+      <div class="project-cards">
+        <div
+          class="project-card"
+          tabindex="0"
+          aria-label="AI Powered Complaint and Request Management System project"
+        >
+          <div class="project-title">
+            AI Powered Complaint and Request Management System
+          </div>
+          <div class="project-desc">
+            Built using Next.js, FastAPI, and MongoDB. Utilizes AI to classify
+            issues and auto-alert authorities based on urgency, delivering a
+            smart and efficient complaint management experience.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="fadeUp">
+      <h2>Certifications</h2>
+      <ul class="cert-list" aria-live="polite" aria-relevant="additions">
+        <li>
+          Honours Diploma in Computer Application (HDCA) – CSC College
+          (2024-2025)
+        </li>
+        <li>Master Flutter Webinar – Error Makes Clever (May 2024)</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="fadeUp">
+      <h2>Contact Me</h2>
+      <div
+        class="contact-links"
+        role="navigation"
+        aria-label="Social media contact links"
+      >
+        <a
+          href="https://linkedin.com/in/mikelokinz"
+          target="_blank"
+          rel="noopener"
+          aria-label="LinkedIn profile"
+          class="contact-icon"
+          tabindex="0"
+          title="LinkedIn"
+          >🔗</a
+        >
+        <a
+          href="https://github.com/mikelokinz"
+          target="_blank"
+          rel="noopener"
+          aria-label="GitHub profile"
+          class="contact-icon"
+          tabindex="0"
+          title="GitHub"
+          ><img src="./assets/hubcat.png" alt="hubcat.png"
+        /></a>
+        <a
+          href="mailto:mikelokinz@gmail.com"
+          aria-label="Send email to Michael"
+          class="contact-icon"
+          tabindex="0"
+          title="Email"
+          >✉️</a
+        >
+        <a
+          href="tel:+917904285263"
+          aria-label="Call Michael"
+          class="contact-icon"
+          tabindex="0"
+          title="Phone"
+          >📞</a
+        >
+      </div>
+    </section>
+
+    <script>
+      const particlesContainer = document.getElementById("particles");
+      function createParticle() {
+        const particle = document.createElement("div");
+        particle.classList.add("particle");
+        particle.style.width = particle.style.height =
+          Math.random() * 3 + 2 + "px";
+        particle.style.left = Math.random() * 100 + "vw";
+        particle.style.top = "100vh";
+        particle.style.animationDuration = 6 + Math.random() * 6 + "s";
+        particlesContainer.appendChild(particle);
+        setTimeout(() => {
+          particle.remove();
+        }, 13000);
+      }
+      setInterval(createParticle, 300);
+      // Navbar smooth scroll & active highlighting
+      const navLinks = document.querySelectorAll("nav ul li a");
+      function setActiveLink() {
+        let index = navLinks.length;
+        while (
+          --index &&
+          window.scrollY + 80 <
+            document.querySelector(navLinks[index].hash).offsetTop
+        ) {}
+        navLinks.forEach((link) => link.classList.remove("active"));
+        navLinks[index].classList.add("active");
+      }
+      setActiveLink();
+      window.addEventListener("scroll", setActiveLink);
+      navLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          document
+            .querySelector(link.hash)
+            .scrollIntoView({ behavior: "smooth" });
+        });
+      });
+      // Section fade-in
+      function animateSkills() {
+        const skillSections = document.querySelectorAll(".fadeUp");
+        skillSections.forEach((section) => {
+          const rect = section.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 100) {
+            section.classList.add("visible");
+          }
+        });
+      }
+      window.addEventListener("scroll", animateSkills);
+      window.addEventListener("load", animateSkills);
+      // Skill circles generator
+      function SkillCircle({ name, percent, icon }) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "skill-item";
+        wrapper.setAttribute("tabindex", "0");
+        wrapper.setAttribute(
+          "aria-label",
+          `${name} skill ${percent} percent proficiency`
+        );
+        const circleContainer = document.createElement("div");
+        circleContainer.className = "skill-circle";
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("width", "90");
+        svg.setAttribute("height", "90");
+        const bgCircle = document.createElementNS(svgNS, "circle");
+        bgCircle.setAttribute("cx", "45");
+        bgCircle.setAttribute("cy", "45");
+        bgCircle.setAttribute("r", "40");
+        bgCircle.setAttribute("stroke", "#222a44");
+        bgCircle.setAttribute("stroke-width", "8");
+        svg.appendChild(bgCircle);
+        const fgCircle = document.createElementNS(svgNS, "circle");
+        fgCircle.setAttribute("cx", "45");
+        fgCircle.setAttribute("cy", "45");
+        fgCircle.setAttribute("r", "40");
+        fgCircle.setAttribute("stroke-dasharray", 2 * Math.PI * 40);
+        fgCircle.setAttribute("stroke-dashoffset", 2 * Math.PI * 40);
+        fgCircle.classList.add("progress-circle");
+        svg.appendChild(fgCircle);
+        circleContainer.appendChild(svg);
+        const percentText = document.createElement("div");
+        percentText.className = "skill-percentage";
+        percentText.textContent = `${percent}%`;
+        circleContainer.appendChild(percentText);
+        wrapper.appendChild(circleContainer);
+        const iconElem = document.createElement("div");
+        iconElem.className = "skill-icon";
+        iconElem.innerHTML = icon;
+        wrapper.appendChild(iconElem);
+        const skillName = document.createElement("div");
+        skillName.className = "skill-name";
+        skillName.textContent = name;
+        wrapper.appendChild(skillName);
+        function animateCircle() {
+          const rect = wrapper.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 80) {
+            const circumference = 2 * Math.PI * 40;
+            const offset = circumference - (circumference * percent) / 100;
+            fgCircle.style.strokeDashoffset = offset;
+            window.removeEventListener("scroll", animateCircle);
+          }
+        }
+        window.addEventListener("scroll", animateCircle);
+        window.addEventListener("load", animateCircle);
+        return wrapper;
+      }
+      const skillGrid = document.querySelector(".skills-grid");
+      const skillData = [
+        { name: "HTML", percent: 90, icon: "&#x1F4C4;" },
+        { name: "CSS", percent: 85, icon: "&#x1F4C3;" },
+        { name: "JavaScript", percent: 80, icon: "&#x1F4C7;" },
+        { name: "C", percent: 75, icon: "&#x1F4D1;" },
+        { name: "C++", percent: 70, icon: "&#x1F4D2;" },
+        { name: "Python", percent: 75, icon: "&#x1F40D;" },
+        { name: "Tailwind CSS", percent: 70, icon: "&#x2692;" },
+        { name: "Bootstrap", percent: 70, icon: "&#x1F4C1;" },
+        { name: "Next.js", percent: 65, icon: "&#x1F680;" },
+      ];
+      skillGrid.innerHTML = "";
+      skillData.forEach((skill) => {
+        skillGrid.appendChild(SkillCircle(skill));
+      });
+      const certItems = document.querySelectorAll(".cert-list li");
+      function showCertifications() {
+        certItems.forEach((li) => {
+          const rect = li.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 80) {
+            li.classList.add("visible");
+          }
+        });
+      }
+      window.addEventListener("scroll", showCertifications);
+      window.addEventListener("load", showCertifications);
+      // Contact form validation
+      const form = document.getElementById("contactForm");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        let valid = true;
+        ["name", "email", "message"].forEach((id) => {
+          const input = document.getElementById(id);
+          if (!input.value.trim()) {
+            input.classList.add("invalid");
+            valid = false;
+          } else {
+            input.classList.remove("invalid");
+          }
+        });
+        const emailInput = document.getElementById("email");
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (emailInput.value && !emailRegex.test(emailInput.value)) {
+          emailInput.classList.add("invalid");
+          valid = false;
+        } else if (emailInput.value) {
+          emailInput.classList.remove("invalid");
+        }
+        if (valid) {
+          alert("Thank you! Your message has been sent.");
+          form.reset();
+        }
+      });
+      // Back to top button
+      const backToTop = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) backToTop.style.display = "flex";
+        else backToTop.style.display = "none";
+      });
+      backToTop.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      );
+      backToTop.addEventListener("keypress", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      // Night mode
+      const nightToggle = document.getElementById("nightToggle");
+      nightToggle.addEventListener("click", toggleNight);
+      nightToggle.addEventListener("keypress", (e) => {
+        if (e.key === "Enter" || e.key === " ") toggleNight();
+      });
+      // Add this script inside your <script> tag or a separate JS file
+      const hamburger = document.createElement("div");
+      hamburger.classList.add("hamburger");
+      hamburger.setAttribute("tabindex", "0");
+      hamburger.setAttribute("aria-label", "Toggle navigation menu");
+      hamburger.setAttribute("role", "button");
+      hamburger.innerHTML = `<div></div><div></div><div></div>`;
+
+      const nav = document.querySelector("nav");
+      nav.insertBefore(hamburger, nav.firstChild);
+
+      const navUl = nav.querySelector("ul");
+      hamburger.addEventListener("click", () => {
+        navUl.classList.toggle("open");
+        hamburger.classList.toggle("active");
+      });
+      hamburger.addEventListener("keypress", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          navUl.classList.toggle("open");
+          hamburger.classList.toggle("active");
+        }
+      });
+    </script>
+  </body>
+</html>
